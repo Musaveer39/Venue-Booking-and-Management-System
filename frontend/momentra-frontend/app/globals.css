@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Base ---------- */
+html,
+body {
+  scroll-behavior: smooth;
+}
+
+/* ---------- Typography ---------- */
+body {
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+/* ---------- Reusable UI ---------- */
+@layer components {
+  .card {
+    @apply bg-white rounded-xl shadow-sm border border-zinc-200;
+  }
+
+  .card-hover {
+    @apply transition hover:shadow-md hover:-translate-y-0.5;
+  }
+
+  .btn-primary {
+    @apply bg-zinc-900 text-white px-4 py-2 rounded-lg hover:bg-zinc-800 transition disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply border px-4 py-2 rounded-lg hover:bg-zinc-100 transition;
+  }
+
+  .section-title {
+    @apply text-2xl font-semibold tracking-tight mb-6;
+  }
+
+  .subtle-text {
+    @apply text-sm text-zinc-500;
+  }
+}
