@@ -17,7 +17,7 @@ from app.models import (
     Booking,
     User,
 )
-#from app.core.supabase import supabase
+from app.core.supabase import supabase
 from app.routers.payments import add_payment as unified_payment, PaymentRequest
 
 router = APIRouter(prefix="/owner", tags=["Owner Panel"])
